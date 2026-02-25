@@ -1,20 +1,33 @@
-# IMDb Movie Review Analyzer (LLM Fine-Tuning) 
+# IMDb Sentiment Analysis API
 
-## Overview
-This project demonstrates **Transfer Learning** and **Large Language Model (LLM)** fine-tuning. Using the Hugging Face ecosystem, I took a pre-trained **DistilBERT** model (which already understands the English language) and fine-tuned it to classify IMDb movie reviews as either Positive or Negative.
+An AI-powered REST API that predicts whether a movie review is Positive or Negative using a fine-tuned DistilBERT model.
 
-
-
-## Key Features
-* **Transformer Architecture:** Leveraged DistilBERT, a lighter, faster version of Google's BERT, utilizing self-attention mechanisms to understand deep context.
-* **Custom Tokenization:** Implemented a strict 512-token limit using truncation and padding, alongside a `DataCollatorWithPadding` to dynamically handle variable-length sequences and optimize memory.
-* **Fine-Tuning Pipeline:** Utilized the Hugging Face `Trainer` API and PyTorch to adapt the pre-trained model to a specific binary classification task.
-* **GPU Acceleration:** Configured the training loop to leverage `accelerate` and CUDA for high-performance tensor computations.
+## Features
+* **Sentiment Classification**: Analyzes text and returns a "Positive 🤩" or "Negative 😡" label.
+* **Confidence Score**: Provides a percentage indicating the model's certainty.
+* **FastAPI Backend**: Fast, modern, and interactive web framework.
+* **Dockerized**: Containerized for seamless cloud deployment.
 
 ## Tech Stack
-* **Hugging Face:** `transformers`, `datasets`
-* **Deep Learning:** **PyTorch**
-* **Python**
+* Python
+* PyTorch
+* Hugging Face Transformers (DistilBERT)
+* FastAPI & Uvicorn
+* Docker
+
+## Live API
+This API is actively deployed on Hugging Face Spaces.
+* **Interactive API Docs (Swagger UI)**: [https://ehsansukhera-imdb-sentiment-api.hf.space/docs](https://ehsansukhera-imdb-sentiment-api.hf.space/docs)
+
+## API Endpoints
+
+### 1. Health Check
+* **URL**: `/`
+* **Method**: `GET`
+* **Description**: Verifies that the API is running.
+* **Success Response**: 
+  ```json
+  {"status": "My API is alive!"}
 
 ## How to Run
 Since the saved model weights are too large for GitHub, you can reproduce the fine-tuning process by running the notebook:
